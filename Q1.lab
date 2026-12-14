@@ -7,7 +7,6 @@ class Node {
 
 public class Main {
     public static void main(String[] args) {
-        // Q1 : Create A DOUBLY LINKED LIST
         int n = 5;
         Node head = null, prev = null;
         for (int i = 1; i <= n; i++) {
@@ -17,16 +16,11 @@ public class Main {
             newNode.next = null;
             newNode.prev = null;
             
-            // check if head already exists, if not make the head as newNode
             if (head == null) head = newNode;
-            
-            // Now join the curr node
             newNode.prev = prev;
             if (prev != null) prev.next = newNode;
             prev = newNode;
         }
-
-        // Print the list from head to tail
         Node current = head;
         while (current != null) {
             System.out.print(current.val);
